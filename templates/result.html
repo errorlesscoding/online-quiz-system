@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Result - Online Quiz System{% endblock %}
+
+{% block content %}
+<div class="text-center">
+    <h2 class="mb-4">Quiz Result</h2>
+
+    <div class="result-circle {% if result.percentage >= 50 %}result-pass{% else %}result-fail{% endif %}">
+        {{ result.percentage }}%
+    </div>
+
+    <h4 class="mb-2">
+        {% if result.percentage >= 50 %}
+            Congratulations! You passed.
+        {% else %}
+            Keep practicing! You can do better.
+        {% endif %}
+    </h4>
+
+    <p class="text-muted mb-4">
+        You scored <strong>{{ result.score }}</strong> out of <strong>{{ result.total_questions }}</strong> questions correctly.
+    </p>
+
+    <div class="row justify-content-center mb-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-4">
+                            <h3 class="text-success">{{ result.score }}</h3>
+                            <small class="text-muted">Correct</small>
+                        </div>
+                        <div class="col-4">
+                            <h3 class="text-danger">{{ result.total_questions - result.score }}</h3>
+                            <small class="text-muted">Wrong</small>
+                        </div>
+                        <div class="col-4">
+                            <h3 class="text-primary">{{ result.percentage }}%</h3>
+                            <small class="text-muted">Percentage</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="{{ url_for('quiz') }}" class="btn btn-primary me-2">Take Quiz Again</a>
+    <a href="{{ url_for('scores') }}" class="btn btn-outline-primary">View All Scores</a>
+</div>
+{% endblock %}
